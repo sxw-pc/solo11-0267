@@ -1,0 +1,191 @@
+[
+  {
+    "command": "mount",
+    "input": {
+      "event_id": "mount",
+      "op": "mount",
+      "id": "pool",
+      "revision": 0,
+      "files": {
+        "west/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        },
+        "east/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        },
+        "runtime/start": {
+          "kind": "file",
+          "value": "policy audience/../policy"
+        },
+        "west/audience": {
+          "kind": "link",
+          "value": "../west/pool/current"
+        },
+        "east/audience": {
+          "kind": "link",
+          "value": "../east/pool/current"
+        },
+        "runtime/audience": {
+          "kind": "link",
+          "value": "../runtime/pool/current"
+        },
+        "west/pool/policy": {
+          "kind": "file",
+          "value": "W"
+        },
+        "east/pool/policy": {
+          "kind": "file",
+          "value": "E"
+        },
+        "runtime/pool/policy": {
+          "kind": "file",
+          "value": "default"
+        },
+        "west/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "east/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "runtime/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "west/policy": {
+          "kind": "file",
+          "value": "try-again"
+        },
+        "east/policy": {
+          "kind": "file",
+          "value": "try-again"
+        }
+      }
+    }
+  },
+  {
+    "command": "launch",
+    "input": {
+      "event_id": "boot-physical-west",
+      "op": "boot",
+      "id": "physical-west",
+      "mount": "pool",
+      "entry": "west/start",
+      "basis": "physical"
+    }
+  },
+  {
+    "command": "launch",
+    "input": {
+      "event_id": "boot-physical-east",
+      "op": "boot",
+      "id": "physical-east",
+      "mount": "pool",
+      "entry": "east/start",
+      "basis": "physical"
+    }
+  },
+  {
+    "command": "launch",
+    "input": {
+      "event_id": "boot-invocation-west",
+      "op": "boot",
+      "id": "invocation-west",
+      "mount": "pool",
+      "entry": "west/start",
+      "basis": "invocation"
+    }
+  },
+  {
+    "command": "launch",
+    "input": {
+      "event_id": "boot-invocation-east",
+      "op": "boot",
+      "id": "invocation-east",
+      "mount": "pool",
+      "entry": "east/start",
+      "basis": "invocation"
+    }
+  },
+  {
+    "command": "mount",
+    "input": {
+      "event_id": "alias-reset",
+      "op": "mount",
+      "id": "pool",
+      "revision": 1,
+      "files": {
+        "west/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        },
+        "east/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        },
+        "runtime/start": {
+          "kind": "file",
+          "value": "policy audience/../policy"
+        },
+        "west/audience": {
+          "kind": "link",
+          "value": "../east/pool/current"
+        },
+        "east/audience": {
+          "kind": "link",
+          "value": "../east/pool/current"
+        },
+        "runtime/audience": {
+          "kind": "link",
+          "value": "../runtime/pool/current"
+        },
+        "west/pool/policy": {
+          "kind": "file",
+          "value": "W"
+        },
+        "east/pool/policy": {
+          "kind": "file",
+          "value": "E"
+        },
+        "runtime/pool/policy": {
+          "kind": "file",
+          "value": "default"
+        },
+        "west/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "east/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "runtime/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "west/policy": {
+          "kind": "file",
+          "value": "try-again"
+        },
+        "east/policy": {
+          "kind": "file",
+          "value": "try-again"
+        }
+      }
+    }
+  },
+  {
+    "command": "launch",
+    "input": {
+      "event_id": "after-west",
+      "op": "boot",
+      "id": "after-west",
+      "mount": "pool",
+      "entry": "west/start",
+      "basis": "invocation"
+    }
+  }
+]
