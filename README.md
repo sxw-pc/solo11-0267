@@ -10,3 +10,7 @@
 
 三个独立命令：`python -m jobclaim attempt --db state.sqlite --fixture fixtures/attempt_normal.json`, `python -m jobclaim artifact --db state.sqlite --fixture fixtures/artifact_normal.json`, `python -m jobclaim commit --db state.sqlite --fixture fixtures/commit_normal.json`。
 回放 `python -m jobclaim replay --db state.sqlite`；测试 `python -m unittest discover -s tests -v`。
+
+### Local lane reservation and consumer pickup
+
+`dispatch` books runner capacity over half-open intervals, activates a booking for a compatible running attempt, and releases it when the attempt stops. `delivery` opens a time-bounded pickup for a committed receipt and accepts a return from its consumer. Both CLI commands accept local fixtures and participate in replay.
