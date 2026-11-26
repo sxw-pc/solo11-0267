@@ -1,0 +1,173 @@
+[
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "j",
+      "op": "job-register",
+      "id": "job-a",
+      "uid": "job-uid-1",
+      "idx": 7,
+      "input_version": 3,
+      "max_parallel": 2
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "a",
+      "op": "attempt-lease",
+      "id": "a",
+      "lease": "lease-a",
+      "job": "job-a",
+      "job_uid": "job-uid-1",
+      "uid": "attempt-a",
+      "generation": 1,
+      "at": 1,
+      "expires": 100
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "b",
+      "op": "attempt-lease",
+      "id": "b",
+      "lease": "lease-b",
+      "job": "job-a",
+      "job_uid": "job-uid-1",
+      "uid": "attempt-b",
+      "generation": 2,
+      "at": 2,
+      "expires": 100
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "art-a",
+      "op": "artifact-stage",
+      "id": "art-a",
+      "attempt": "a",
+      "input_version": 3,
+      "expected_parts": 2,
+      "digest": "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "part-a0",
+      "op": "chunk-put",
+      "id": "part-a0",
+      "artifact": "art-a",
+      "part": 0,
+      "content": "hello"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "part-a1",
+      "op": "chunk-put",
+      "id": "part-a1",
+      "artifact": "art-a",
+      "part": 1,
+      "content": "world"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "verify-a",
+      "op": "artifact-verify",
+      "id": "verify-a",
+      "artifact": "art-a",
+      "at": 5
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "art-b",
+      "op": "artifact-stage",
+      "id": "art-b",
+      "attempt": "b",
+      "input_version": 3,
+      "expected_parts": 1,
+      "digest": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "part-b0",
+      "op": "chunk-put",
+      "id": "part-b0",
+      "artifact": "art-b",
+      "part": 0,
+      "content": "other"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "verify-b",
+      "op": "artifact-verify",
+      "id": "verify-b",
+      "artifact": "art-b",
+      "at": 6
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "elect-a",
+      "op": "winner-elect",
+      "artifact": "art-a",
+      "attempt": "a",
+      "at": 10
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "ack-a",
+      "op": "commit-ack",
+      "id": "receipt-a",
+      "job": "job-a",
+      "artifact": "art-a",
+      "digest": "936a185caaa266bb9cbe981e9e05cb78cd732b0b3280eb944412bb6f8f8f07af",
+      "generation": 1,
+      "at": 11
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "clean-b",
+      "op": "loser-cleanup",
+      "id": "clean-b",
+      "attempt": "b",
+      "artifact": "art-b"
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "clean-ack",
+      "op": "cleanup-ack",
+      "task": "clean-b",
+      "artifact": "art-b"
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "elect-b-late",
+      "op": "winner-elect",
+      "artifact": "art-b",
+      "attempt": "b",
+      "at": 12
+    }
+  }
+]

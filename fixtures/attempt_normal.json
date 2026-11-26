@@ -1,0 +1,44 @@
+[
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "j",
+      "op": "job-register",
+      "id": "job-a",
+      "uid": "job-uid-1",
+      "idx": 7,
+      "input_version": 3,
+      "max_parallel": 2
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "a",
+      "op": "attempt-lease",
+      "id": "a",
+      "lease": "lease-a",
+      "job": "job-a",
+      "job_uid": "job-uid-1",
+      "uid": "attempt-a",
+      "generation": 1,
+      "at": 1,
+      "expires": 100
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "b",
+      "op": "attempt-lease",
+      "id": "b",
+      "lease": "lease-b",
+      "job": "job-a",
+      "job_uid": "job-uid-1",
+      "uid": "attempt-b",
+      "generation": 2,
+      "at": 2,
+      "expires": 100
+    }
+  }
+]
