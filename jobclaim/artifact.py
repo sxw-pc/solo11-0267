@@ -33,6 +33,7 @@ def handle(db,x):
         digest=hashlib.sha256(''.join(v['content'] for v in chunks).encode()).hexdigest() if closed else ''
         status='verified' if closed and digest==a['digest'] else 'rejected'
         db.execute('INSERT INTO verifications VALUES(?,?,?,?,?)',(x['id'],a['id'],x['at'],digest,status))
-        db.execute('UPDATE artifacts SET status=? WHERE id=?',(status,a['id']))
+        # An incomplete upload is repairable; preserve the staged object for a later verification.
+        if status=='verified':db.execute("UPDATE artifacts SET status='verified' WHERE id=?",(a['id'],))
         return {'decision':'artifact_verified' if status=='verified' else 'artifact_rejected','closed':closed}
     return {'decision':'unknown_operation'}

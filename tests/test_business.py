@@ -45,6 +45,8 @@ class BusinessTests(unittest.TestCase):
         self.assertEqual(run(self.db,'artifact',{'event_id':'early-verify','op':'artifact-verify','id':'early','artifact':'art-a','at':4})['decision'],'artifact_rejected')
         self.assertEqual(run(self.db,'commit',{'event_id':'premature','op':'winner-elect','attempt':'a','artifact':'art-a','at':5})['decision'],'winner_denied')
         self.assertIsNone(one(self.db,"SELECT * FROM winner_claims WHERE job='job-a'"))
+        self.assertEqual(run(self.db,'artifact',events[5]['input'])['decision'],'chunk_stored')
+        self.assertEqual(run(self.db,'artifact',{'event_id':'verify-repaired','op':'artifact-verify','id':'repaired','artifact':'art-a','at':6})['decision'],'artifact_verified')
     def test_competing_verified_attempts_have_one_winner(self):
         events=json.loads((ROOT/'fixtures'/'path.json').read_text(encoding='utf-8'))
         for event in events[:11]:run(self.db,event['command'],event['input'])
