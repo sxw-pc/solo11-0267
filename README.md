@@ -10,3 +10,13 @@
 
 三个独立命令：`python -m jobclaim attempt --db state.sqlite --fixture fixtures/attempt_normal.json`, `python -m jobclaim artifact --db state.sqlite --fixture fixtures/artifact_normal.json`, `python -m jobclaim commit --db state.sqlite --fixture fixtures/commit_normal.json`。
 回放 `python -m jobclaim replay --db state.sqlite`；测试 `python -m unittest discover -s tests -v`。
+
+### Offline worker scoring
+
+`python -B -m jobclaim score-compact --fixture fixtures/scoring_block_a.json`
+encodes a worker's raw adjustments as a legacy saturated state transition.
+The `segments receive` operation accepts the fixed-size worker capsule for one
+job slot. `score advance` applies the next available slot to the checkpoint
+and `score publish` emits the result at the expected slot boundary. Raw inputs
+are held by the worker and never sent to the SQLite reducer; the worker digest
+and bounded transition table are retained.

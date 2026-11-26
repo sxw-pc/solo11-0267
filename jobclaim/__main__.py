@@ -5,13 +5,17 @@ from . import MODULES
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=[*MODULES,'demo','replay','report'])
+    p.add_argument('command',choices=[*MODULES,'demo','replay','report','score-compact'])
     p.add_argument('--db',default='demo.sqlite')
     p.add_argument('--fixture')
     p.add_argument('--op')
     p.add_argument('--input')
     a=p.parse_args()
-    if a.command=='replay':
+    if a.command=='score-compact':
+        from .segments import compact
+        if not a.fixture: p.error('provide --fixture with a JSON array of integers')
+        result=compact(json.loads(Path(a.fixture).read_text(encoding='utf-8')))
+    elif a.command=='replay':
         result=replay(a.db)
     else:
         db=connect(a.db)
