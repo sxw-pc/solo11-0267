@@ -31,5 +31,7 @@ def handle(db,x):
             return {'decision':'timeout_denied'}
         db.execute("UPDATE attempts SET status='expired' WHERE id=?",(a['id'],))
         db.execute("UPDATE attempt_leases SET status='expired' WHERE attempt=?",(a['id'],))
+        db.execute("UPDATE winner_claims SET status='expired' WHERE attempt=? AND status='elected'",(a['id'],))
+        db.execute("UPDATE winner_terms SET status='expired' WHERE attempt=? AND status='elected'",(a['id'],))
         return {'decision':'attempt_expired'}
     return {'decision':'unknown_operation'}
