@@ -1,0 +1,32 @@
+{
+  "volume": "vol-k",
+  "sector_order": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "archive": {
+    "stream": "sealed",
+    "captures": {
+      "a": "sealed-a",
+      "b": "sealed-b",
+      "c": "sealed-c",
+      "d": "sealed-d",
+      "e": "sealed-e"
+    },
+    "sha256": "8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4"
+  },
+  "live_stream": "live",
+  "atomic_change_groups": {
+    "G": [
+      "a",
+      "c"
+    ],
+    "H": [
+      "b",
+      "d"
+    ]
+  }
+}

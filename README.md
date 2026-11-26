@@ -10,3 +10,12 @@
 
 三个独立命令：`python -m jobclaim attempt --db state.sqlite --fixture fixtures/attempt_normal.json`, `python -m jobclaim artifact --db state.sqlite --fixture fixtures/artifact_normal.json`, `python -m jobclaim commit --db state.sqlite --fixture fixtures/commit_normal.json`。
 回放 `python -m jobclaim replay --db state.sqlite`；测试 `python -m unittest discover -s tests -v`。
+
+## 本地块卷恢复原件
+
+`blockdev capture-put` 捕获不可变的单字节合成扇区，`capture-scan` 校验单块摘要并读回指定采集流的当前可用样本，`capture-retire` 摘除已经判定无效的读证。`parity witness-import` 收录独立的幸存 XOR 校验扇区，`stripe-check` 读取指定捕获并按字节实际比较校验值。目前只检查单条条带，维护台要自行判断多个条带能否形成一份可挂载块卷。
+
+```text
+python -B -m jobclaim blockdev --db local-block.sqlite --fixture fixtures/block_cut_inputs.json
+python -B -m jobclaim replay --db local-block.sqlite
+```

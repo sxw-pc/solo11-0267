@@ -1,0 +1,339 @@
+[
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-sealed-a",
+      "volume": "vol-k",
+      "id": "sealed-a",
+      "sector": "a",
+      "generation": 1,
+      "stream": "sealed",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-sealed-b",
+      "volume": "vol-k",
+      "id": "sealed-b",
+      "sector": "b",
+      "generation": 1,
+      "stream": "sealed",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-sealed-c",
+      "volume": "vol-k",
+      "id": "sealed-c",
+      "sector": "c",
+      "generation": 1,
+      "stream": "sealed",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-sealed-d",
+      "volume": "vol-k",
+      "id": "sealed-d",
+      "sector": "d",
+      "generation": 1,
+      "stream": "sealed",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-sealed-e",
+      "volume": "vol-k",
+      "id": "sealed-e",
+      "sector": "e",
+      "generation": 1,
+      "stream": "sealed",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-a1",
+      "volume": "vol-k",
+      "id": "live-a1",
+      "sector": "a",
+      "generation": 1,
+      "stream": "live",
+      "payload": "01"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-b0",
+      "volume": "vol-k",
+      "id": "live-b0",
+      "sector": "b",
+      "generation": 1,
+      "stream": "live",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-b1",
+      "volume": "vol-k",
+      "id": "live-b1",
+      "sector": "b",
+      "generation": 2,
+      "stream": "live",
+      "payload": "01"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-c1",
+      "volume": "vol-k",
+      "id": "live-c1",
+      "sector": "c",
+      "generation": 1,
+      "stream": "live",
+      "payload": "01"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-c0",
+      "volume": "vol-k",
+      "id": "live-c0",
+      "sector": "c",
+      "generation": 2,
+      "stream": "live",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-d1",
+      "volume": "vol-k",
+      "id": "live-d1",
+      "sector": "d",
+      "generation": 1,
+      "stream": "live",
+      "payload": "01"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-d0",
+      "volume": "vol-k",
+      "id": "live-d0",
+      "sector": "d",
+      "generation": 2,
+      "stream": "live",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-e0",
+      "volume": "vol-k",
+      "id": "live-e0",
+      "sector": "e",
+      "generation": 1,
+      "stream": "live",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "witness-import",
+      "event_id": "import-x",
+      "volume": "vol-k",
+      "id": "x",
+      "sectors": [
+        "a",
+        "b"
+      ],
+      "payload": "00"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "witness-import",
+      "event_id": "import-y",
+      "volume": "vol-k",
+      "id": "y",
+      "sectors": [
+        "c",
+        "d"
+      ],
+      "payload": "00"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "stripe-check",
+      "event_id": "latest-x",
+      "volume": "vol-k",
+      "id": "x",
+      "captures": {
+        "a": "live-a1",
+        "b": "live-b1"
+      }
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "stripe-check",
+      "event_id": "latest-y",
+      "volume": "vol-k",
+      "id": "y",
+      "captures": {
+        "c": "live-c0",
+        "d": "live-d0"
+      }
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "stripe-check",
+      "event_id": "alternate-y",
+      "volume": "vol-k",
+      "id": "y",
+      "captures": {
+        "c": "live-c1",
+        "d": "live-d1"
+      }
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-scan",
+      "event_id": "scan-sealed",
+      "volume": "vol-k",
+      "stream": "sealed"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-scan",
+      "event_id": "scan-live",
+      "volume": "vol-k",
+      "stream": "live"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "witness-list",
+      "event_id": "list-live",
+      "volume": "vol-k"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-put",
+      "event_id": "put-live-a0",
+      "volume": "vol-k",
+      "id": "live-a0",
+      "sector": "a",
+      "generation": 2,
+      "stream": "live",
+      "payload": "00"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-scan",
+      "event_id": "scan-extra-a0",
+      "volume": "vol-k",
+      "stream": "live"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "witness-import",
+      "event_id": "import-z",
+      "volume": "vol-k",
+      "id": "z",
+      "sectors": [
+        "c",
+        "e"
+      ],
+      "payload": "01"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "witness-list",
+      "event_id": "list-anchor",
+      "volume": "vol-k"
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-retire",
+      "event_id": "retire-c1",
+      "volume": "vol-k",
+      "id": "live-c1"
+    }
+  },
+  {
+    "command": "parity",
+    "input": {
+      "op": "stripe-check",
+      "event_id": "alternate-y-retired",
+      "volume": "vol-k",
+      "id": "y",
+      "captures": {
+        "c": "live-c1",
+        "d": "live-d1"
+      }
+    }
+  },
+  {
+    "command": "blockdev",
+    "input": {
+      "op": "capture-scan",
+      "event_id": "scan-retired",
+      "volume": "vol-k",
+      "stream": "live"
+    }
+  }
+]
