@@ -10,6 +10,12 @@ CREATE TABLE IF NOT EXISTS worker_boots(id TEXT PRIMARY KEY, mount TEXT, revisio
 """
 
 
+def policy_reference(entry, target, recipe, basis):
+    """The directory-relative policy path a boot plan reads for the given basis."""
+    parent = str(PurePosixPath(target if basis == 'physical' else entry).parent)
+    return parent + '/' + recipe.removeprefix('policy ')
+
+
 def handle(db, command):
     if command['op'] != 'boot':
         return {'decision': 'unknown_operation'}
@@ -24,8 +30,7 @@ def handle(db, command):
     mode = command['basis']
     if mode not in ('physical','invocation'):
         return {'decision': 'boot_denied'}
-    parent = str(PurePosixPath(target if mode == 'physical' else command['entry']).parent)
-    policy = mount.read(files, parent + '/' + recipe.removeprefix('policy '))
+    policy = mount.read(files, policy_reference(command['entry'], target, recipe, mode))
     if not policy:
         return {'decision': 'policy_unreadable'}
     db.execute('INSERT INTO worker_boots VALUES (?,?,?,?,?,?)',

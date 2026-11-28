@@ -1,0 +1,503 @@
+[
+  {
+    "command": "mount",
+    "input": {
+      "event_id": "mount",
+      "files": {
+        "east/audience": {
+          "kind": "link",
+          "value": "../east/pool/current"
+        },
+        "east/policy": {
+          "kind": "file",
+          "value": "try-again"
+        },
+        "east/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "east/pool/policy": {
+          "kind": "file",
+          "value": "E"
+        },
+        "east/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        },
+        "runtime/audience": {
+          "kind": "link",
+          "value": "../runtime/pool/current"
+        },
+        "runtime/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "runtime/pool/policy": {
+          "kind": "file",
+          "value": "default"
+        },
+        "runtime/start": {
+          "kind": "file",
+          "value": "policy audience/../policy"
+        },
+        "west/audience": {
+          "kind": "link",
+          "value": "../west/pool/current"
+        },
+        "west/policy": {
+          "kind": "file",
+          "value": "try-again"
+        },
+        "west/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "west/pool/policy": {
+          "kind": "file",
+          "value": "W"
+        },
+        "west/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        }
+      },
+      "id": "pool",
+      "op": "mount",
+      "revision": 0
+    },
+    "scenario": "frozen",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "physical",
+      "entry": "west/start",
+      "event_id": "boot-physical-west",
+      "id": "physical-west",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "frozen",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "physical",
+      "entry": "east/start",
+      "event_id": "boot-physical-east",
+      "id": "physical-east",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "frozen",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "invocation",
+      "entry": "west/start",
+      "event_id": "boot-invocation-west",
+      "id": "invocation-west",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "frozen",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "invocation",
+      "entry": "east/start",
+      "event_id": "boot-invocation-east",
+      "id": "invocation-east",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "frozen",
+    "side": "issuer"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "contract": "frozen",
+      "entries": [
+        "west/start",
+        "east/start"
+      ],
+      "event_id": "sign-frozen",
+      "id": "bundle-frozen",
+      "mount": "pool",
+      "op": "bundle-issue",
+      "signer": "retracer"
+    },
+    "scenario": "frozen",
+    "side": "issuer"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": {
+        "contract": "frozen",
+        "entities": {
+          "east/pool/policy": "E",
+          "west/pool/policy": "W"
+        },
+        "entries": {
+          "east/start": {
+            "executable": "runtime/start",
+            "policy": "east/pool/policy",
+            "recipe": "policy audience/../policy"
+          },
+          "west/start": {
+            "executable": "runtime/start",
+            "policy": "west/pool/policy",
+            "recipe": "policy audience/../policy"
+          }
+        },
+        "files": {
+          "runtime/start": "policy audience/../policy"
+        },
+        "id": "bundle-frozen",
+        "links": {
+          "east/audience": "../east/pool/current",
+          "east/start": "../runtime/start",
+          "west/audience": "../west/pool/current",
+          "west/start": "../runtime/start"
+        },
+        "mount": "pool",
+        "revision": 1,
+        "signer": "retracer"
+      },
+      "event_id": "import-frozen",
+      "id": "bundle-frozen",
+      "op": "bundle-import"
+    },
+    "scenario": "frozen",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-frozen",
+      "entry": "west/start",
+      "event_id": "frozen-boot-west-1",
+      "id": "frozen-boot-w1",
+      "op": "bundle-boot"
+    },
+    "scenario": "frozen",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-frozen",
+      "entry": "east/start",
+      "event_id": "frozen-boot-east-1",
+      "id": "frozen-boot-e1",
+      "op": "bundle-boot"
+    },
+    "scenario": "frozen",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-frozen",
+      "event_id": "frozen-remount-west",
+      "link": "west/audience",
+      "op": "bundle-remount",
+      "target": "../east/pool/current"
+    },
+    "scenario": "frozen",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-frozen",
+      "entry": "west/start",
+      "event_id": "frozen-boot-west-2",
+      "id": "frozen-boot-w2",
+      "op": "bundle-boot"
+    },
+    "scenario": "frozen",
+    "side": "bench"
+  },
+  {
+    "command": "mount",
+    "input": {
+      "event_id": "mount",
+      "files": {
+        "east/audience": {
+          "kind": "link",
+          "value": "../east/pool/current"
+        },
+        "east/policy": {
+          "kind": "file",
+          "value": "try-again"
+        },
+        "east/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "east/pool/policy": {
+          "kind": "file",
+          "value": "E"
+        },
+        "east/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        },
+        "runtime/audience": {
+          "kind": "link",
+          "value": "../runtime/pool/current"
+        },
+        "runtime/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "runtime/pool/policy": {
+          "kind": "file",
+          "value": "default"
+        },
+        "runtime/start": {
+          "kind": "file",
+          "value": "policy audience/../policy"
+        },
+        "west/audience": {
+          "kind": "link",
+          "value": "../west/pool/current"
+        },
+        "west/policy": {
+          "kind": "file",
+          "value": "try-again"
+        },
+        "west/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "west/pool/policy": {
+          "kind": "file",
+          "value": "W"
+        },
+        "west/start": {
+          "kind": "link",
+          "value": "../runtime/start"
+        }
+      },
+      "id": "pool",
+      "op": "mount",
+      "revision": 0
+    },
+    "scenario": "following",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "physical",
+      "entry": "west/start",
+      "event_id": "boot-physical-west",
+      "id": "physical-west",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "following",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "physical",
+      "entry": "east/start",
+      "event_id": "boot-physical-east",
+      "id": "physical-east",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "following",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "invocation",
+      "entry": "west/start",
+      "event_id": "boot-invocation-west",
+      "id": "invocation-west",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "following",
+    "side": "issuer"
+  },
+  {
+    "command": "launch",
+    "input": {
+      "basis": "invocation",
+      "entry": "east/start",
+      "event_id": "boot-invocation-east",
+      "id": "invocation-east",
+      "mount": "pool",
+      "op": "boot"
+    },
+    "scenario": "following",
+    "side": "issuer"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "contract": "following",
+      "entries": [
+        "west/start",
+        "east/start"
+      ],
+      "event_id": "sign-following",
+      "id": "bundle-following",
+      "mount": "pool",
+      "op": "bundle-issue",
+      "signer": "lead"
+    },
+    "scenario": "following",
+    "side": "issuer"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": {
+        "contract": "following",
+        "entities": {
+          "east/pool/policy": "E",
+          "west/pool/policy": "W"
+        },
+        "entries": {
+          "east/start": {
+            "executable": "runtime/start",
+            "policy": "east/pool/policy",
+            "recipe": "policy audience/../policy"
+          },
+          "west/start": {
+            "executable": "runtime/start",
+            "policy": "west/pool/policy",
+            "recipe": "policy audience/../policy"
+          }
+        },
+        "files": {
+          "runtime/start": "policy audience/../policy"
+        },
+        "id": "bundle-following",
+        "links": {
+          "east/audience": "../east/pool/current",
+          "east/start": "../runtime/start",
+          "west/audience": "../west/pool/current",
+          "west/start": "../runtime/start"
+        },
+        "mount": "pool",
+        "revision": 1,
+        "signer": "lead"
+      },
+      "event_id": "import-following",
+      "id": "bundle-following",
+      "op": "bundle-import"
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-following",
+      "entry": "west/start",
+      "event_id": "follow-boot-west-1",
+      "id": "follow-boot-w1",
+      "op": "bundle-boot"
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-following",
+      "entry": "east/start",
+      "event_id": "follow-boot-east-1",
+      "id": "follow-boot-e1",
+      "op": "bundle-boot"
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-following",
+      "event_id": "follow-remount-west",
+      "link": "west/audience",
+      "op": "bundle-remount",
+      "target": "../east/pool/current"
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-following",
+      "entry": "west/start",
+      "event_id": "follow-boot-west-2",
+      "id": "follow-boot-w2",
+      "op": "bundle-boot"
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "mount",
+    "input": {
+      "event_id": "bench-scratch",
+      "files": {
+        "third/pool/current/ping": {
+          "kind": "file",
+          "value": "alive"
+        },
+        "third/pool/policy": {
+          "kind": "file",
+          "value": "E"
+        }
+      },
+      "id": "scratch",
+      "op": "mount",
+      "revision": 0
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-following",
+      "event_id": "follow-remount-third",
+      "link": "west/audience",
+      "op": "bundle-remount",
+      "target": "../third/pool/current"
+    },
+    "scenario": "following",
+    "side": "bench"
+  },
+  {
+    "command": "bundle",
+    "input": {
+      "bundle": "bundle-following",
+      "entry": "west/start",
+      "event_id": "follow-boot-west-3",
+      "id": "follow-boot-w3",
+      "op": "bundle-boot"
+    },
+    "scenario": "following",
+    "side": "bench"
+  }
+]

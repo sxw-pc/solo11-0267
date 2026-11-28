@@ -10,10 +10,12 @@ CREATE TABLE IF NOT EXISTS runtime_mounts(id TEXT PRIMARY KEY, files TEXT NOT NU
 """
 
 
-def read(files, path):
+def trace(files, path):
+    """Resolve path exactly like read, also listing the links traversed in order."""
     prefix = []
     pending = deque(path.split('/'))
     hops = 0
+    used = []
     while pending:
         part = pending.popleft()
         if part in ('', '.'):
@@ -29,6 +31,7 @@ def read(files, path):
             hops += 1
             if hops > 16:
                 return None
+            used.append(key)
             if item['value'].startswith('/'):
                 prefix.clear()
             pending.extendleft(reversed(item['value'].split('/')))
@@ -38,7 +41,12 @@ def read(files, path):
             prefix.append(part)
     key = '/'.join(prefix)
     item = files.get(key)
-    return (key, item['value']) if item and item['kind'] == 'file' else None
+    return (key, item['value'], used) if item and item['kind'] == 'file' else None
+
+
+def read(files, path):
+    hit = trace(files, path)
+    return (hit[0], hit[1]) if hit else None
 
 
 def handle(db, command):
