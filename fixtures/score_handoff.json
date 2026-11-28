@@ -1,0 +1,319 @@
+[
+  {
+    "command": "score",
+    "input": {
+      "event_id": "leg-advance-early",
+      "job": "j-legacy",
+      "op": "advance"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "leg-slot0",
+      "job": "j-legacy",
+      "op": "receive",
+      "slot": 0,
+      "summary": {
+        "digest": "5a08ddd3d3cad07e1ef8bb45defe063934fb0c035840b334baf371d5db5d3c0b",
+        "length": 2,
+        "mapping": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "event_id": "leg-advance-0",
+      "job": "j-legacy",
+      "op": "advance"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "leg-slot1",
+      "job": "j-legacy",
+      "op": "receive",
+      "slot": 1,
+      "summary": {
+        "digest": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "length": 1,
+        "mapping": [
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "event_id": "leg-advance-1",
+      "job": "j-legacy",
+      "op": "advance"
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "event_id": "leg-publish",
+      "expected_slots": 2,
+      "job": "j-legacy",
+      "op": "publish"
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "handoff",
+      "event_id": "leg-settle",
+      "expected_slots": 2,
+      "job": "j-legacy",
+      "op": "settle"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "hand-slot0",
+      "job": "j-hand",
+      "op": "receive",
+      "slot": 0,
+      "summary": {
+        "digest": "5a08ddd3d3cad07e1ef8bb45defe063934fb0c035840b334baf371d5db5d3c0b",
+        "length": 2,
+        "mapping": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "event_id": "hand-advance-0",
+      "job": "j-hand",
+      "op": "advance"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "hand-slot1",
+      "job": "j-hand",
+      "op": "receive",
+      "slot": 1,
+      "summary": {
+        "digest": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "length": 1,
+        "mapping": [
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "hand-proof0",
+      "job": "j-hand",
+      "op": "attest",
+      "proof": {
+        "digest": "5a08ddd3d3cad07e1ef8bb45defe063934fb0c035840b334baf371d5db5d3c0b",
+        "length": 2,
+        "net": 5,
+        "peak": 10
+      },
+      "slot": 0
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "handoff",
+      "event_id": "hand-settle",
+      "expected_slots": 2,
+      "job": "j-hand",
+      "op": "settle"
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "handoff",
+      "event_id": "hand-settle-again",
+      "expected_slots": 2,
+      "job": "j-hand",
+      "op": "settle"
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "recheck",
+      "event_id": "hand-settle-cross",
+      "expected_slots": 2,
+      "job": "j-hand",
+      "op": "settle"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "rek-slot0",
+      "job": "j-rechk",
+      "op": "receive",
+      "slot": 0,
+      "summary": {
+        "digest": "5a08ddd3d3cad07e1ef8bb45defe063934fb0c035840b334baf371d5db5d3c0b",
+        "length": 2,
+        "mapping": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "event_id": "rek-advance-0",
+      "job": "j-rechk",
+      "op": "advance"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "rek-slot1",
+      "job": "j-rechk",
+      "op": "receive",
+      "slot": 1,
+      "summary": {
+        "digest": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "length": 1,
+        "mapping": [
+          4,
+          5,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      }
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "rek-proof-wrong",
+      "job": "j-rechk",
+      "op": "attest",
+      "proof": {
+        "digest": "32e943b6495beff8be75ce2d85d043bdea844cd53b557866fe1d57a78f8121a3",
+        "length": 2,
+        "net": 2,
+        "peak": 7
+      },
+      "slot": 0
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "recheck",
+      "event_id": "rek-settle-early",
+      "expected_slots": 2,
+      "job": "j-rechk",
+      "op": "settle"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "rek-proof0",
+      "job": "j-rechk",
+      "op": "attest",
+      "proof": {
+        "digest": "5a08ddd3d3cad07e1ef8bb45defe063934fb0c035840b334baf371d5db5d3c0b",
+        "length": 2,
+        "net": 5,
+        "peak": 10
+      },
+      "slot": 0
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "recheck",
+      "event_id": "rek-settle-mid",
+      "expected_slots": 2,
+      "job": "j-rechk",
+      "op": "settle"
+    }
+  },
+  {
+    "command": "segments",
+    "input": {
+      "event_id": "rek-proof1",
+      "job": "j-rechk",
+      "op": "attest",
+      "proof": {
+        "digest": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "length": 1,
+        "net": 4,
+        "peak": 4
+      },
+      "slot": 1
+    }
+  },
+  {
+    "command": "score",
+    "input": {
+      "contract": "recheck",
+      "event_id": "rek-settle",
+      "expected_slots": 2,
+      "job": "j-rechk",
+      "op": "settle"
+    }
+  }
+]

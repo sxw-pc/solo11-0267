@@ -5,7 +5,7 @@ from . import MODULES
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=[*MODULES,'demo','replay','report','score-compact'])
+    p.add_argument('command',choices=[*MODULES,'demo','replay','report','score-attest','score-compact'])
     p.add_argument('--db',default='demo.sqlite')
     p.add_argument('--fixture')
     p.add_argument('--op')
@@ -15,6 +15,10 @@ def main():
         from .segments import compact
         if not a.fixture: p.error('provide --fixture with a JSON array of integers')
         result=compact(json.loads(Path(a.fixture).read_text(encoding='utf-8')))
+    elif a.command=='score-attest':
+        from .segments import attest
+        if not a.fixture: p.error('provide --fixture with a JSON array of integers')
+        result=attest(json.loads(Path(a.fixture).read_text(encoding='utf-8')))
     elif a.command=='replay':
         result=replay(a.db)
     else:
