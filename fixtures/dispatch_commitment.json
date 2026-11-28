@@ -1,0 +1,58 @@
+[
+  {"command": "attempt", "input": {
+    "event_id": "job-r", "op": "job-register", "id": "job-r", "uid": "uid-r",
+    "idx": 0, "input_version": 1, "max_parallel": 2}},
+  {"command": "dispatch", "input": {
+    "event_id": "lane-n", "op": "lane", "id": "N", "capacity": 2}},
+  {"command": "dispatch", "input": {
+    "event_id": "lane-e", "op": "lane", "id": "E", "capacity": 1}},
+  {"command": "dispatch", "input": {
+    "event_id": "lane-w", "op": "lane", "id": "W", "capacity": 1}},
+  {"command": "dispatch", "input": {
+    "event_id": "probe-q", "op": "probe", "id": "probe-q", "job": "job-r",
+    "lane": "E", "earliest": 0, "latest": 1}},
+  {"command": "dispatch", "input": {
+    "event_id": "plan-good-prepare", "op": "plan", "id": "plan-good-prepare",
+    "contract": "var-r", "state": "good", "step": "prepare", "lane": "N",
+    "earliest": 2, "latest": 3}},
+  {"command": "dispatch", "input": {
+    "event_id": "plan-bad-prepare", "op": "plan", "id": "plan-bad-prepare",
+    "contract": "var-r", "state": "bad", "step": "prepare", "lane": "N",
+    "earliest": 2, "latest": 3}},
+  {"command": "dispatch", "input": {
+    "event_id": "plan-good-execute", "op": "plan", "id": "plan-good-execute",
+    "contract": "var-r", "state": "good", "step": "execute", "lane": "E",
+    "earliest": 3, "latest": 4}},
+  {"command": "dispatch", "input": {
+    "event_id": "plan-bad-execute", "op": "plan", "id": "plan-bad-execute",
+    "contract": "var-r", "state": "bad", "step": "execute", "lane": "W",
+    "earliest": 3, "latest": 4}},
+  {"command": "dispatch", "input": {
+    "event_id": "contract-r", "op": "contract", "id": "var-r", "job": "job-r",
+    "mode": "variable", "earliest": 2, "latest": 6}},
+  {"command": "dispatch", "input": {
+    "event_id": "commit-r", "op": "commit", "id": "commit-r", "contract": "var-r"}},
+  {"command": "attempt", "input": {
+    "event_id": "attempt-a", "op": "attempt-lease", "id": "attempt-a",
+    "lease": "lease-a", "job": "job-r", "job_uid": "uid-r", "uid": "runner-a",
+    "generation": 1, "at": 2, "expires": 6}},
+  {"command": "dispatch", "input": {
+    "event_id": "activate-prepare", "op": "activate", "id": "commit:commit-r",
+    "attempt": "attempt-a", "at": 2}},
+  {"command": "dispatch", "input": {
+    "event_id": "settle-r", "op": "settle", "id": "settle-r",
+    "contract": "var-r", "job": "job-r", "lane": "E"}},
+  {"command": "attempt", "input": {
+    "event_id": "attempt-b", "op": "attempt-lease", "id": "attempt-b",
+    "lease": "lease-b", "job": "job-r", "job_uid": "uid-r", "uid": "runner-b",
+    "generation": 2, "at": 3, "expires": 4}},
+  {"command": "dispatch", "input": {
+    "event_id": "activate-successor", "op": "activate", "id": "successor:settle-r",
+    "attempt": "attempt-b", "at": 3}},
+  {"command": "dispatch", "input": {
+    "event_id": "release-probe", "op": "release", "id": "probe:probe-q", "at": 1}},
+  {"command": "dispatch", "input": {
+    "event_id": "release-prepare", "op": "release", "id": "commit:commit-r", "at": 6}},
+  {"command": "dispatch", "input": {
+    "event_id": "release-successor", "op": "release", "id": "successor:settle-r", "at": 4}}
+]

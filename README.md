@@ -14,3 +14,25 @@
 ### Local lane reservation and consumer pickup
 
 `dispatch` books runner capacity over half-open intervals, activates a booking for a compatible running attempt, and releases it when the attempt stops. `delivery` opens a time-bounded pickup for a committed receipt and accepts a return from its consumer. Both CLI commands accept local fixtures and participate in replay.
+
+### Commitments before the maintenance state is revealed
+
+A run whose promise must be signed before the maintenance signal arrives still
+lands a *real* reservation through `book`/`activate`; a `deferred` decision
+lands none.
+
+- `probe` registers a real occupancy (the published probe) that books a seat
+  immediately and cannot be preempted or borrowed.
+- `plan` records one step of one state's plan; `contract` registers a `fixed`
+  contract (pinned to one port, forbidden to switch lane) or a `variable`
+  contract.
+- `commit` signs a real booking only when the first step provably completes in
+  every still-legal state: a `variable` contract needs one shared prepare lane
+  that is not one of the conditional successor lanes (E or W), and a `fixed`
+  contract needs its pinned port to be the only lane the surviving plans use,
+  or an earlier maintenance-cancellation proof. Two states that each need a
+  mutually exclusive first step are only deferred.
+- `settle` reveals the state, confirms the planned successor on that lane, and
+  defers instead of switching a pinned lane.
+
+`python -m jobclaim dispatch --db state.sqlite --fixture fixtures/dispatch_commitment.json`
