@@ -1,0 +1,302 @@
+[
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-reg-east",
+      "op": "job-register",
+      "id": "job-u",
+      "uid": "u",
+      "alias": "east",
+      "idx": 0,
+      "input_version": 1,
+      "max_parallel": 2
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-reg-west",
+      "op": "job-register",
+      "id": "job-v",
+      "uid": "v",
+      "alias": "west",
+      "idx": 1,
+      "input_version": 1,
+      "max_parallel": 2
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-lease-u",
+      "op": "attempt-lease",
+      "id": "attempt-u",
+      "lease": "lease-u",
+      "job": "east",
+      "job_uid": "u",
+      "uid": "worker-u",
+      "generation": 1,
+      "at": 1,
+      "expires": 100
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "alias-v-upload-before-lease",
+      "op": "artifact-stage",
+      "id": "art-v-before-lease",
+      "attempt": "attempt-v",
+      "input_version": 1,
+      "expected_parts": 1,
+      "digest": "646de2721b6f0e21eb079795e12d1ecb136d7ea167268b8d17416dfc7982bdaf"
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-lease-v-under-east",
+      "op": "attempt-lease",
+      "id": "attempt-v-east-probe",
+      "lease": "lease-v-east-probe",
+      "job": "east",
+      "job_uid": "v",
+      "uid": "worker-v",
+      "generation": 1,
+      "at": 1,
+      "expires": 100
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-lease-v",
+      "op": "attempt-lease",
+      "id": "attempt-v",
+      "lease": "lease-v",
+      "job": "west",
+      "job_uid": "v",
+      "uid": "worker-v",
+      "generation": 1,
+      "at": 2,
+      "expires": 100
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "alias-v-upload-after-lease",
+      "op": "artifact-stage",
+      "id": "art-v",
+      "attempt": "attempt-v",
+      "input_version": 1,
+      "expected_parts": 1,
+      "digest": "646de2721b6f0e21eb079795e12d1ecb136d7ea167268b8d17416dfc7982bdaf"
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-seat-r-before-swap",
+      "op": "claim-seat",
+      "id": "seat-r",
+      "claim": "R",
+      "seat": 1,
+      "alias": "east",
+      "contract": "immediate",
+      "at": 3
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-swap-east-west",
+      "op": "job-swap",
+      "id": "swap-1",
+      "left": "east",
+      "right": "west",
+      "at": 4
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "alias-u-upload-after-swap",
+      "op": "artifact-stage",
+      "id": "art-u",
+      "attempt": "attempt-u",
+      "input_version": 1,
+      "expected_parts": 1,
+      "digest": "e957782f6571c1ac19567c18603620b850c9bc099dbfdc9371167847411ea102"
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-lease-r-start-east",
+      "op": "attempt-lease",
+      "id": "attempt-r",
+      "lease": "lease-r",
+      "claim": "R",
+      "seat": 1,
+      "job": "east",
+      "job_uid": "u",
+      "uid": "worker-r",
+      "generation": 2,
+      "at": 5,
+      "expires": 100
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "alias-r-upload",
+      "op": "artifact-stage",
+      "id": "art-r",
+      "attempt": "attempt-r",
+      "input_version": 1,
+      "expected_parts": 1,
+      "digest": "646de2721b6f0e21eb079795e12d1ecb136d7ea167268b8d17416dfc7982bdaf"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "alias-u-chunk",
+      "op": "chunk-put",
+      "id": "chunk-u",
+      "artifact": "art-u",
+      "part": 0,
+      "content": "u-result"
+    }
+  },
+  {
+    "command": "artifact",
+    "input": {
+      "event_id": "alias-u-verify",
+      "op": "artifact-verify",
+      "id": "verify-u",
+      "artifact": "art-u",
+      "at": 6
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "alias-u-elect",
+      "op": "winner-elect",
+      "attempt": "attempt-u",
+      "artifact": "art-u",
+      "at": 7
+    }
+  },
+  {
+    "command": "commit",
+    "input": {
+      "event_id": "alias-u-commit",
+      "op": "commit-ack",
+      "id": "receipt-u",
+      "job": "job-u",
+      "artifact": "art-u",
+      "digest": "e957782f6571c1ac19567c18603620b850c9bc099dbfdc9371167847411ea102",
+      "generation": 1,
+      "at": 8
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-r-different-lease",
+      "op": "attempt-lease",
+      "id": "attempt-r-conflict",
+      "lease": "lease-r-conflict",
+      "claim": "R",
+      "seat": 1,
+      "job": "east",
+      "uid": "worker-r-other",
+      "generation": 3,
+      "at": 6,
+      "expires": 100
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-forged-seat",
+      "op": "attempt-lease",
+      "id": "attempt-forged",
+      "lease": "lease-forged",
+      "seat": 99,
+      "job": "east",
+      "job_uid": "v",
+      "uid": "worker-forged",
+      "generation": 3,
+      "at": 6,
+      "expires": 100
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-late-seat-backfill",
+      "op": "claim-seat",
+      "id": "seat-late",
+      "claim": "late-R",
+      "seat": 1,
+      "alias": "east",
+      "contract": "immediate",
+      "at": 6
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-v-timeout",
+      "op": "attempt-timeout",
+      "attempt": "attempt-v",
+      "at": 101
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-fresh-east",
+      "op": "attempt-lease",
+      "id": "attempt-new",
+      "lease": "lease-new",
+      "job": "east",
+      "job_uid": "v",
+      "uid": "worker-new",
+      "generation": 3,
+      "at": 110,
+      "expires": 200
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-swap-back",
+      "op": "job-swap",
+      "id": "swap-2",
+      "left": "east",
+      "right": "west",
+      "at": 120
+    }
+  },
+  {
+    "command": "attempt",
+    "input": {
+      "event_id": "alias-r-after-reswap",
+      "op": "attempt-lease",
+      "id": "attempt-r-reswap",
+      "lease": "lease-r-reswap",
+      "claim": "R",
+      "seat": 1,
+      "job": "east",
+      "uid": "worker-r-reswap",
+      "generation": 4,
+      "at": 121,
+      "expires": 200
+    }
+  }
+]

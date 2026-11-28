@@ -43,13 +43,17 @@ def replay(path):
     target=connect(':memory:')
     divergence=[]
     events=rows(original,'SELECT * FROM events ORDER BY seq')
+    # Rebuild only from the immutable raw events.  Every table created by the
+    # current schema modules starts empty, so a missing or extra journaled
+    # business fact shows up as a table divergence below.
     for e in events:
         got=run(target,e['command'],json.loads(e['input']))
-        if got!=json.loads(e['result']):divergence.append({'seq':e['seq'],'decision':got})
+        if got!=json.loads(e['result']):
+            divergence.append({'seq':e['seq'],'event_id':e['event_id'],'decision':got,'expected':json.loads(e['result'])})
     names=[x['name'] for x in rows(original,"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'") if x['name']!='events']
-    for name in names:
+    for name in sorted(names):
         left=[tuple(v) for v in original.execute('SELECT * FROM '+name+' ORDER BY rowid')]
         right=[tuple(v) for v in target.execute('SELECT * FROM '+name+' ORDER BY rowid')]
-        if left!=right:divergence.append({'table':name})
+        if left!=right:divergence.append({'table':name,'rows':len(left),'replayed':len(right)})
     original.close();target.close()
     return {'decisions':len(events),'verified':not divergence,'divergences':divergence}

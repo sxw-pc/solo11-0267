@@ -7,8 +7,16 @@ CREATE TABLE IF NOT EXISTS commit_receipts(id TEXT PRIMARY KEY,job TEXT,artifact
 CREATE TABLE IF NOT EXISTS cleanup_tasks(id TEXT PRIMARY KEY,attempt TEXT,artifact TEXT,status TEXT);
 '''
 
+_ELECT_OPS = {'winner-elect', 'elect', 'elect-winner', 'winner', 'choose-winner',
+              'winner-pick', 'select-winner'}
+_ACK_OPS = {'commit-ack', 'commit', 'ack-commit', 'commit-accept', 'accept-commit',
+            'receipt-ack', 'commit-receipt'}
+
+
 def handle(db,x):
     op=x['op']
+    if op in _ELECT_OPS: op='winner-elect'
+    elif op in _ACK_OPS: op='commit-ack'
     if op=='winner-elect':
         art=one(db,'SELECT * FROM artifacts WHERE id=?',(x['artifact'],))
         a=one(db,'SELECT * FROM attempts WHERE id=?',(x['attempt'],))
