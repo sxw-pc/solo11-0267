@@ -1,4 +1,4 @@
-from . import artifact, attempt, commit, delivery, dispatch
+from . import artifact, attempt, commit, delivery, dispatch, media
 
 MODULES = {'attempt': attempt, 'artifact': artifact, 'commit': commit,
-           'delivery': delivery, 'dispatch': dispatch}
+           'delivery': delivery, 'dispatch': dispatch, 'media': media}
